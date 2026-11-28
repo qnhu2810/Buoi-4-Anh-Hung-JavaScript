@@ -1,0 +1,156 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+.movie-catalog {
+  color: #181a22;
+  padding-block: 1.5rem 3rem;
+}
+
+.catalog-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 1.75rem;
+  border-radius: 1rem;
+  color: #fff9f1;
+  background: radial-gradient(ellipse at top right, #714531 0%, transparent 62%), #20212d;
+}
+
+.catalog-header h1 {
+  margin-bottom: .5rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.catalog-header p {
+  margin-bottom: 0;
+  color: #e1d8d1;
+}
+
+.catalog-add {
+  flex-shrink: 0;
+  color: #fff9f1;
+  border-color: #d8b49e;
+}
+
+.catalog-add:hover {
+  color: #20212d;
+  background: #fff9f1;
+  border-color: #fff9f1;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e9e3dd;
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 8px 24px #2419110d;
+}
+
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  background: #272936;
+}
+
+.movie-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.movie-meta,
+.movie-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.movie-meta {
+  color: #7b391f;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.movie-card h2 {
+  margin-block: .65rem .45rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.movie-summary,
+.movie-release {
+  color: #514c4a;
+  font-size: .9rem;
+}
+
+.movie-release {
+  margin-top: auto;
+}
+
+.movie-card-actions {
+  padding-top: .8rem;
+  border-top: 1px solid #eee7e1;
+}
+
+.movie-buy {
+  color: #fff;
+  background: #a03d25;
+  border-color: #a03d25;
+}
+
+.movie-buy:hover {
+  color: #fff;
+  background: #7b2d1b;
+  border-color: #7b2d1b;
+}
+
+@media (max-width: 575px) {
+  .catalog-header {
+    align-items: start;
+    flex-direction: column;
+  }
+}

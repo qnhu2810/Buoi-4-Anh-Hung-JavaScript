@@ -1,0 +1,38 @@
+@model IEnumerable<_31241026992_HaQuynhNhu.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh mục phim";
+}
+
+<section class="movie-catalog" aria-labelledby="catalog-title">
+    <header class="catalog-header">
+        <div>
+            <h1 id="catalog-title">Danh mục phim</h1>
+            <p>Khám phá các bộ phim và chọn tựa phim cho giỏ hàng của bạn.</p>
+        </div>
+        <a asp-action="Create" class="btn catalog-add">Thêm phim</a>
+    </header>
+
+    <div class="catalog-grid">
+        @foreach (var movie in Model)
+        {
+            <article class="movie-card">
+                <img src="@(string.IsNullOrWhiteSpace(movie.PicturePath) ? Url.Content("~/images/no-image.jpg") : movie.PicturePath)"
+                     alt="Ảnh bìa phim @movie.Title" class="movie-poster" />
+                <div class="movie-card-content">
+                    <div class="movie-meta">
+                        <span>@(movie.GenreObj?.Name ?? "Phim")</span>
+                        <span aria-label="Xếp hạng @movie.Rated trên 5">★ @movie.Rated/5</span>
+                    </div>
+                    <h2>@movie.Title</h2>
+                    <p class="movie-summary">@movie.Summary</p>
+                    <p class="movie-release">Phát hành @movie.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                    <div class="movie-card-actions">
+                        <strong>@movie.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</strong>
+                        <a class="btn movie-buy" asp-action="AddToCart" asp-route-id="@movie.ID">Mua phim</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>
